@@ -1,0 +1,23 @@
+arduino_bridge:
+  ros__parameters:
+    port: /dev/ttyACM0
+    baud: 115200
+    timeout_s: 0.2
+    command_rate_hz: 20.0
+    status_frame: base_link
+    servo_default_deg: 90.0
+    max_linear_mps: 0.25
+    max_angular_radps: 1.4
+
+autonomous_avoidance:
+  ros__parameters:
+    forward_speed_mps: 0.12
+    turn_speed_radps: 0.8
+    stop_distance_cm: 22.0
+    reverse_time_s: 0.5
+    turn_time_s: 0.9
+
+cmd_mux:
+  ros__parameters:
+    default_mode: manual
+    command_timeout_s: 0.6

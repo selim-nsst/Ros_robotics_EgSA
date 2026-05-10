@@ -1,0 +1,12 @@
+<launch>
+  <arg name="port" default="/dev/ttyACM0"/>
+  <arg name="mode" default="manual"/>
+
+  <rosparam command="load" file="$(find rocker_bogie_rover)/config/rover.yaml"/>
+  <param name="/rover/arduino/port" value="$(arg port)"/>
+  <param name="/rover/mux/default_mode" value="$(arg mode)"/>
+
+  <node pkg="rocker_bogie_rover" type="arduino_bridge.py" name="arduino_bridge" output="screen"/>
+  <node pkg="rocker_bogie_rover" type="cmd_mux.py" name="cmd_mux" output="screen"/>
+  <node pkg="rocker_bogie_rover" type="autonomous_avoidance.py" name="autonomous_avoidance" output="screen"/>
+</launch>
